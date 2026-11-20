@@ -34,4 +34,4 @@ spawn-at-startup "fcitx5"
 spawn-at-startup "wl-clip-persist" "--clipboard" "regular"
 
 ///// Parla (Delta Chat client) /////
-spawn-at-startup "parla" "--background"
+spawn-sh-at-startup "sleep 3; exec parla --background"
