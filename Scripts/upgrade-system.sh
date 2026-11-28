@@ -120,7 +120,7 @@ removed_aur_packages="$(comm -23 <(echo "$foreign_packages") <(echo "$aur_packag
 
 unused_dep_packages="$(paru -Qqdt)"
 
-[[ -n  $unused_dep_packages ]] && {
+[[ -n $unused_dep_packages ]] && {
     echo These packages were installed as dependencies, but nothing depends on them anymore:
     log_list "$unused_dep_packages"
     echo

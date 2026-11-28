@@ -161,7 +161,8 @@ binds {
     Mod+Comma                      { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
     Mod+Tab                        { spawn "walker"; }
     Mod+V                          { spawn "walker" "--provider" "clipboard"; }
-    Mod+Period                     { spawn "walker" "--provider" "symbols"; }
+    Mod+Period                     { spawn "walker" "--provider" "symbols" "--nohints"; }
+    Mod+Shift+Period               { spawn "walker" "--provider" "menus:kaomojis" "--nohints"; }
     Mod+Alt+Space                  { spawn-sh "walker -dIp 'Quick input' --height 50 | wl-copy"; }
     Mod+Slash                      { spawn "~/Scripts/toggle-blur.sh"; }
 

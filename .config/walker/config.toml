@@ -6,6 +6,7 @@ theme = "fekoneko"
 "clipboard" = 1
 "desktopapplications" = 1
 "symbols" = 3
+"menus:kaomojis" = 3
 
 [placeholders]
 "default" = { input = "Search", list = "No Results" }
@@ -13,6 +14,14 @@ theme = "fekoneko"
 "clipboard" = { input = "Clipboard", list = "No Results" }
 "desktopapplications" = { input = "Applications", list = "No Results" }
 "symbols" = { input = "Emojis / symbols", list = "No Results" }
+"menus:kaomojis" = { input = "Kaomojis", list = "No Results" }
+
+[providers]
+max_results = 1000
+
+[[providers.prefixes]]
+prefix = ","
+provider = "menus:kaomojis"
 
 [keybinds]
 quick_activate = ["F1", "F2", "F3", "F4", "F5"]
