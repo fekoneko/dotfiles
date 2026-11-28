@@ -1,4 +1,5 @@
 theme = "fekoneko"
+force_keyboard_focus = true
 
 [columns]
 "default" = 1
@@ -7,6 +8,7 @@ theme = "fekoneko"
 "desktopapplications" = 1
 "symbols" = 3
 "menus:kaomojis" = 3
+"menus:translate" = 1
 
 [placeholders]
 "default" = { input = "Search", list = "No Results" }
@@ -15,6 +17,7 @@ theme = "fekoneko"
 "desktopapplications" = { input = "Applications", list = "No Results" }
 "symbols" = { input = "Emojis / symbols", list = "No Results" }
 "menus:kaomojis" = { input = "Kaomojis", list = "No Results" }
+"menus:translate" = { input = "en:ja Hello world", list = "No Results" }
 
 [providers]
 max_results = 1000
@@ -22,6 +25,10 @@ max_results = 1000
 [[providers.prefixes]]
 prefix = ","
 provider = "menus:kaomojis"
+
+[[providers.prefixes]]
+prefix = "?"
+provider = "menus:translate"
 
 [keybinds]
 quick_activate = ["F1", "F2", "F3", "F4", "F5"]

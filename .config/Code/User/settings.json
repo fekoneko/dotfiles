@@ -37,6 +37,7 @@
   "[properties]": { "editor.tabSize": 4 },
   "[shellscript]": { "editor.tabSize": 4 },
   "[powershell]": { "editor.tabSize": 4 },
+  "[lua]": { "editor.tabSize": 4 },
   "[kdl]": { "editor.tabSize": 4 },
   "[qml]": {
     "editor.defaultFormatter": "theqtcompany.qt-qml",
