@@ -137,6 +137,7 @@
 !/.local/share/krita/workspaces/
 !/.local/share/krita/workspaces/fekoneko_layout.kws
 !/.local/share/krita/workspaces/fekoneko_layout_with_timeline.kws
+!/.local/share/krita/workspaces/fekoneko_layout_minimal.kws
 
 # dbus service overrides
 !/.local/share/dbus-1/
