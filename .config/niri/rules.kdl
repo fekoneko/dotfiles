@@ -8,7 +8,7 @@ layer-rule {
 
 ///// Global window rules /////
 window-rule {
-    geometry-corner-radius 5
+    geometry-corner-radius 4
     clip-to-geometry true
     tiled-state true
     open-maximized true
@@ -21,10 +21,10 @@ window-rule {
     match is-focused=true
 
     border {
-        width 1.5
-        active-color "#a09bc2"
-        inactive-color "#00000059"
-        urgent-color "#5e6775"
+        width 2
+        active-color "#f8b8a6"
+        inactive-color "#f8b8a6"
+        urgent-color "#f8b8a6"
     }
 }
 

@@ -1,19 +1,26 @@
 layout {
-    gaps 8
+    gaps 2
     empty-workspace-above-first
     center-focused-column "never"
     background-color "#00000000"
     default-column-width { proportion 1.0; }
     tab-indicator { gap 2; }
 
+    struts {
+        top -2
+        bottom -2
+        left -2.375
+        right -2.375
+    }
+
     focus-ring { off; }
 
     border {
         on
-        width 1.5
-        active-color "#27282c"
-        inactive-color "#27282c"
-        urgent-color "#27282c"
+        width 2
+        active-color "#6a7383"
+        inactive-color "#6a7383"
+        urgent-color "#6a7383"
     }
 
     preset-column-widths {

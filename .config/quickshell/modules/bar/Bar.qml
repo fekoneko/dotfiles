@@ -15,7 +15,7 @@ PanelWindow { // qmllint disable uncreatable-type
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
     exclusionMode: ExclusionMode.Normal
-    exclusiveZone: IpcService.barExpanded ? BarTheme.height - 5 : 0
+    exclusiveZone: IpcService.barExpanded ? BarTheme.height : 0
     mask: Region {
         item: loader
     }

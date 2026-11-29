@@ -15,10 +15,11 @@ scrollbar {
 }
 
 .box-wrapper {
+  box-sizing: border-box;
   box-shadow: 0 19px 38px rgba(0, 0, 0, 0.3);
-  background-color: #2a2a2f;
+  background-color: #2a2a2ff2;
   padding: 10px 16px 12px 16px;
-  border: 1.5px solid #6a7383;
+  border: 2px solid #f8b8a6;
   border-radius: 6px;
 }
 
@@ -54,8 +55,9 @@ scrollbar {
 
 child:hover .item-box,
 child:selected .item-box {
-  background-color: #77767b3f;
-  border-color: #77767b3f;
+  background-color: #77767b5f;
+  border-color: #77767b5f;
+  border-radius: 4px;
 }
 
 .item-subtext {
@@ -73,7 +75,7 @@ child:selected .item-box {
 }
 
 .preview {
-  border: 1px solid #77767b3f;
+  border: 1px solid #77767b5f;
   padding: 10px;
   color: #bbbbbb;
 }
@@ -107,18 +109,17 @@ child:selected .item-box {
 }
 
 .keybinds {
-  border-top: 1px solid #77767b3f;
+  border-top: 1px solid #77767b8f;
   font-size: 12px;
   opacity: 0.5;
   color: #bbbbbb;
 }
 
 .keybind {
-  padding: 0 6px;
+  padding: 4px 6px 0 6px;
 }
 
 .keybind-bind {
-  /* color: lighter(#222226); */
   font-weight: bold;
   text-transform: lowercase;
 }
