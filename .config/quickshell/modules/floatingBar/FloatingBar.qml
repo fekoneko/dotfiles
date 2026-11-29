@@ -25,9 +25,9 @@ PanelWindow { // qmllint disable uncreatable-type
     }
 
     margins { // qmllint disable unqualified unresolved-type
-        top: barWindow.revealed ? BarTheme.height + 1 : 6  // qmllint disable unqualified missing-property
-        left: 6  // qmllint disable missing-property
-        right: 6  // qmllint disable missing-property
+        top: barWindow.revealed ? BarTheme.height : 0  // qmllint disable unqualified missing-property
+        left: 0  // qmllint disable missing-property
+        right: 0  // qmllint disable missing-property
     }
 
     FlexboxLayout {

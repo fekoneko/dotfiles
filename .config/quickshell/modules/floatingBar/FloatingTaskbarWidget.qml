@@ -34,6 +34,7 @@ Loader {
                 iconSize: FloatingBarTheme.taskbarIconSize
                 showTimeout: 500
                 maxOpacity: selected ? FloatingBarTheme.taskbarSelectedOpacity : FloatingBarTheme.taskbarOpacity
+                dimmed: !selected
 
                 icon: {
                     const fallback = Icons.assetIconPath("taskbar-fallback");

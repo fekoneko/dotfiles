@@ -13,6 +13,7 @@ Loader {
     visible: active
 
     property bool selected: false
+    property bool dimmed: false
     property bool showOnChange: false
     property real showTimeout: 1000
     property string icon
@@ -98,9 +99,9 @@ Loader {
                     return FloatingBarTheme.bgHoverOpacity;
                 return FloatingBarTheme.bgOpacity;
             }
-            border.color: FloatingBarTheme.bdColor
-            border.width: 1.5
-            radius: 4
+            border.color: root.dimmed ? FloatingBarTheme.bdDimmedColor : FloatingBarTheme.bdColor
+            border.width: 1
+            radius: 3
 
             Behavior on color {
                 ColorAnimation {
