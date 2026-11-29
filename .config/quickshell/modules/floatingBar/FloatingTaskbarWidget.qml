@@ -30,11 +30,18 @@ Loader {
 
             FloatingBarButton {
                 id: button
-                selected: modelData.id === repeater.activeWindowId
+                variant: {
+                    if (modelData.id === repeater.activeWindowId)
+                        return FloatingBarButton.Variant.Selected;
+                    return FloatingBarButton.Variant.Dimmed;
+                }
+                maxOpacity: {
+                    if (modelData.id === repeater.activeWindowId)
+                        return FloatingBarTheme.taskbarSelectedOpacity;
+                    return FloatingBarTheme.taskbarOpacity;
+                }
                 iconSize: FloatingBarTheme.taskbarIconSize
                 showTimeout: 500
-                maxOpacity: selected ? FloatingBarTheme.taskbarSelectedOpacity : FloatingBarTheme.taskbarOpacity
-                dimmed: !selected
 
                 icon: {
                     const fallback = Icons.assetIconPath("taskbar-fallback");

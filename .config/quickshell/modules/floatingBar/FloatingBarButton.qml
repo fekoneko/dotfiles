@@ -12,8 +12,14 @@ Loader {
     active: !showOnChange
     visible: active
 
-    property bool selected: false
-    property bool dimmed: false
+    enum Variant {
+        Default,
+        Selected,
+        Dimmed,
+        Transparent
+    }
+
+    property int variant: FloatingBarButton.Variant.Default
     property bool showOnChange: false
     property real showTimeout: 1000
     property string icon
@@ -82,9 +88,11 @@ Loader {
         Rectangle {
             anchors.fill: parent
             color: {
+                if (root.variant === FloatingBarButton.Variant.Transparent)
+                    return "transparent";
                 if (mainTapHandler.pressed || secondaryTapHandler.pressed)
                     return FloatingBarTheme.bgPressedColor;
-                if (root.selected)
+                if (root.variant === FloatingBarButton.Variant.Selected)
                     return FloatingBarTheme.bgSelectedColor;
                 if (hoverHandler.hovered)
                     return FloatingBarTheme.bgHoverColor;
@@ -93,14 +101,22 @@ Loader {
             opacity: {
                 if (mainTapHandler.pressed || secondaryTapHandler.pressed)
                     return FloatingBarTheme.bgPressedOpacity;
-                if (root.selected)
+                if (root.variant === FloatingBarButton.Variant.Selected)
                     return FloatingBarTheme.bgSelectedOpacity;
                 if (hoverHandler.hovered)
                     return FloatingBarTheme.bgHoverOpacity;
                 return FloatingBarTheme.bgOpacity;
             }
-            border.color: root.dimmed ? FloatingBarTheme.bdDimmedColor : FloatingBarTheme.bdColor
-            border.width: 1
+            border.color: {
+                if (root.variant === FloatingBarButton.Variant.Dimmed)
+                    return FloatingBarTheme.bdDimmedColor;
+                return FloatingBarTheme.bdColor;
+            }
+            border.width: {
+                if (root.variant === FloatingBarButton.Variant.Transparent)
+                    return 0;
+                return 1;
+            }
             radius: 3
 
             Behavior on color {

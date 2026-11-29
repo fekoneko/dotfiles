@@ -2,5 +2,5 @@ import qs.services
 
 FloatingBarButton {
     text: TimeService.formattedTime
-    dimmed: true
+    variant: FloatingBarButton.Variant.Transparent
 }
