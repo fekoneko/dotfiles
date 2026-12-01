@@ -174,7 +174,6 @@
   "workbench.layoutControl.enabled": false,
   "workbench.navigationControl.enabled": false,
   "window.commandCenter": false,
-  "editor.minimap.renderCharacters": false,
   "git.replaceTagsWhenPull": true,
   "git.pruneOnFetch": true,
   "gitlens.telemetry.enabled": false,
@@ -323,4 +322,6 @@
     "https://spec.openapis.org/": true,
     "https://www.schemastore.org/": true,
   },
+  "editor.minimap.renderCharacters": false,
+  "editor.minimap.autohide": "mouseover",
 }

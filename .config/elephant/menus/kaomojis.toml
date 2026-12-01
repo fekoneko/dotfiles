@@ -1,7 +1,7 @@
 name = "kaomojis"
 name_pretty = "Kaomojis"
 description = "Search and copy kaomojis"
-action = "wl-copy <<EOF\n%VALUE%"
+action = "head -c -1 <<'EOF' | wl-copy\n%VALUE%\nEOF"
 cache = true
 
 [[entries]]
