@@ -21,7 +21,7 @@ Singleton {
             device: "wg0",
             type: "wireguard",
             connected: "disconnected",
-            connectionId: "be6be9d7-5397-4be6-a9ac-0fb6d79c8b65",
+            connectionId: "2f855659-d150-4e15-9fc1-e308c23dccb9",
             icon: Icons.assetIconUrl("network-wireguard-disconnected")
         })
 

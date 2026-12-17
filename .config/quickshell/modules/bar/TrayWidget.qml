@@ -33,8 +33,14 @@ Repeater {
             iconSize: 12,
             iconOpacity: 0.75
         },
+        "nekobox": {
+            order: 4,
+            icon: Icons.assetIconUrl("proxy"),
+            iconSize: 14,
+            iconOpacity: 0.75
+        },
         "Fcitx": {
-            order: 4
+            order: 5
         }
     }
 
