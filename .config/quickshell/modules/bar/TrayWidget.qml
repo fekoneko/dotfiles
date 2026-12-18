@@ -1,6 +1,7 @@
 import Quickshell.Services.SystemTray
 import QtQuick
 import qs.services
+import qs.themes
 import qs.utils
 
 Repeater {
@@ -33,10 +34,12 @@ Repeater {
             iconSize: 12,
             iconOpacity: 0.75
         },
-        "nekobox": {
+        "Happ": {
             order: 4,
-            icon: Icons.assetIconUrl("proxy"),
-            iconSize: 14,
+            icon: item => {
+                return NetworkService.connections.find(c => c.type === "happ")?.icon;
+            },
+            iconSize: 12,
             iconOpacity: 0.75
         },
         "Fcitx": {
@@ -45,8 +48,15 @@ Repeater {
     }
 
     BarButton {
-        icon: overrides[modelData.id]?.icon ?? modelData.icon
-        iconSize: overrides[modelData.id]?.iconSize ?? 15
+        icon: {
+            const override = overrides[modelData.id]?.icon;
+            const index = modelData.icon.split("/").pop();
+            if (typeof override === "function")
+                return override(modelData) ?? modelData.icon;
+            return override ?? modelData.icon;
+        }
+        minWidth: 29
+        iconSize: overrides[modelData.id]?.iconSize ?? BarTheme.largeIconSize
         fgOpacity: overrides[modelData.id]?.iconOpacity ?? 1
         onMainAction: modelData.activate()
         onSecondaryAction: MenuService.showMenu(modelData.menu) // qmllint disable unresolved-type

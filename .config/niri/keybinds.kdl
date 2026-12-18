@@ -151,6 +151,7 @@ binds {
     Mod+Y                          { spawn "gtk-launch" "org.gnome.Calendar"; }
     Mod+B                          { spawn "foot" "bluetui"; }
     Mod+N                          { spawn "foot" "nmtui"; }
+    Mod+Shift+N                    { spawn "gtk-launch" "Happ"; }
 
     ///// Shell /////
 

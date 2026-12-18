@@ -9,14 +9,32 @@ Repeater {
     BarButton {
         id: barButton
         icon: connection.icon
-        onMainAction: NetworkService.toggleConnection(connection)
+        onMainAction: {
+            switch (connection.type) {
+            case "wifi":
+            case "ethernet":
+            case "wireguard":
+                NetworkService.toggleConnection(connection);
+                break;
+            case "happ":
+                Quickshell.execDetached(["gtk-launch", "Happ"]);
+                break;
+            }
+        }
 
         onSecondaryAction: {
-            if (connection.type === "wireguard") {
+            switch (connection.type) {
+            case "wifi":
+            case "ethernet":
+                Quickshell.execDetached(["foot", "nmtui"]);
+                break;
+            case "wireguard":
                 const scriptPath = Quickshell.shellPath("assets/scripts/set-wg-ignored-ips.sh");
                 Quickshell.execDetached(["foot", scriptPath]);
-            } else {
-                Quickshell.execDetached(["foot", "nmtui"]);
+                break;
+            case "happ":
+                Quickshell.execDetached(["gtk-launch", "Happ"]);
+                break;
             }
         }
 

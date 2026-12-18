@@ -40,7 +40,7 @@ Loader {
                         return FloatingBarTheme.taskbarSelectedOpacity;
                     return FloatingBarTheme.taskbarOpacity;
                 }
-                iconSize: FloatingBarTheme.taskbarIconSize
+                iconSize: FloatingBarTheme.largeIconSize
                 showTimeout: 500
 
                 icon: {

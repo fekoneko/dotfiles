@@ -6,13 +6,16 @@ import qs.themes
 Rectangle {
     id: root
     implicitWidth: {
-        let contentWidth = (icon ? iconImage.implicitSize : 0) + (text ? textItem.contentWidth : 0);
-        const gap = icon && text ? 5 : 0;
-        const paddings = 14;
-        return contentWidth + gap + paddings;
+        return Math.max(contentWidth + padding * 2, minWidth);
     }
     implicitHeight: BarTheme.height
     color: "transparent"
+
+    readonly property real contentWidth: {
+        let childrenWidth = (icon ? iconImage.implicitSize : 0) + (text ? textItem.contentWidth : 0);
+        const gap = icon && text ? 5 : 0;
+        return childrenWidth + gap;
+    }
 
     property bool selected: false
     property string icon
@@ -21,6 +24,8 @@ Rectangle {
     property color fgColor: BarTheme.fgColor
     property real fgOpacity: BarTheme.fgPrimaryOpacity
     property alias maxTextWidth: textWrapper.implicitWidth
+    property real minWidth: 26
+    property real padding: 7
 
     signal mainAction
     signal secondaryAction
@@ -65,7 +70,7 @@ Rectangle {
 
     FlexboxLayout {
         anchors.fill: parent
-        anchors.leftMargin: 7
+        anchors.leftMargin: (root.implicitWidth - root.contentWidth) / 2
         alignItems: FlexboxLayout.AlignCenter
         gap: 5
 

@@ -21,7 +21,8 @@ Repeater {
     BarButton {
         id: button
         selected: modelData.id === root.activeWindowId
-        iconSize: BarTheme.taskbarIconSize
+        minWidth: 29
+        iconSize: BarTheme.largeIconSize
         onMainAction: NiriService.focusWindow(modelData.id)
         onSecondaryAction: NiriService.focusWindow(modelData.id)
 

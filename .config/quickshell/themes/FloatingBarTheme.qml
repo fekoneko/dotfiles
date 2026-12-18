@@ -7,7 +7,7 @@ Singleton {
     readonly property real height: 21
     readonly property real fontSize: 12
     readonly property real iconSize: 11
-    readonly property real taskbarIconSize: 15
+    readonly property real largeIconSize: 15
     readonly property real notificationIconSize: 15
     readonly property real maxNotificationWidth: 350
 

@@ -10,7 +10,7 @@ Singleton {
 
     // {
     //     device: string,
-    //     type: "wifi" | "ethernet" | "wireguard",
+    //     type: "wifi" | "ethernet" | "wireguard" | "happ",
     //     connected: "connected" | "connecting" | "disconnected" | "disabled", // "disabled" is only for type === "wifi"
     //     connectionId: string | null,
     //     icon: string,
@@ -23,6 +23,13 @@ Singleton {
             connected: "disconnected",
             connectionId: "2f855659-d150-4e15-9fc1-e308c23dccb9",
             icon: Icons.assetIconUrl("network-wireguard-disconnected")
+        })
+    readonly property var defaultHappConnection: ({
+            device: "happ-xray",
+            type: "happ",
+            connected: "disconnected",
+            connectionId: null,
+            icon: Icons.assetIconUrl("network-happ-disconnected")
         })
 
     Process {
@@ -53,15 +60,24 @@ Singleton {
         stdout: StdioCollector {
             onStreamFinished: {
                 let hasWireguard = false;
+                let hasHapp = false;
                 const connections = [];
 
                 for (const line of text.split("\n")) {
-                    const [type, device, rawStatus, connectionId = null] = line.split(":");
-                    if (!["wifi", "ethernet", "wireguard"].includes(type))
+                    const [rawType, device, rawStatus, connectionId = null] = line.split(":");
+
+                    const type = {
+                        wifi: "wifi",
+                        ethernet: "ethernet",
+                        wireguard: "wireguard",
+                        tun: device?.startsWith("happ-") && "happ"
+                    }[rawType];
+
+                    if (!device || !type || !rawStatus)
                         continue;
 
-                    if (type === "wireguard")
-                        hasWireguard = true;
+                    hasWireguard = hasWireguard || type === "wireguard";
+                    hasHapp = hasHapp || type === "happ";
 
                     let status;
                     if (rawStatus.startsWith("connected"))
@@ -86,8 +102,21 @@ Singleton {
 
                 if (!hasWireguard)
                     connections.push(root.defaultWireguardConnection);
+                if (!hasHapp)
+                    connections.push(root.defaultHappConnection);
 
-                connections.sort((a, b) => `${a.type}${a.device}$`.localeCompare(`${b.type}${b.device}$`));
+                const typeOrder = {
+                    wifi: 0,
+                    ethernet: 1,
+                    wireguard: 2,
+                    happ: 3
+                };
+
+                connections.sort((a, b) => {
+                    const aString = `${typeOrder[a.type]}${a.device}`;
+                    const bString = `${typeOrder[b.type]}${b.device}`;
+                    return aString.localeCompare(bString);
+                });
                 root.connections = connections;
             }
         }
@@ -108,35 +137,21 @@ Singleton {
         onTriggered: refreshProcess.running = true
     }
 
-    function connect(connectionId: string): void {
-        Quickshell.execDetached(["nmcli", "connection", "up", connectionId]);
-    }
-
-    function disconnect(connectionId: string): void {
-        Quickshell.execDetached(["nmcli", "connection", "down", connectionId]);
-    }
-
-    function enableWifi(): void {
-        Quickshell.execDetached(["nmcli", "radio", "wifi", "on"]);
-    }
-
-    function disableWifi(): void {
-        Quickshell.execDetached(["nmcli", "radio", "wifi", "off"]);
-    }
-
     function toggleConnection(connection: var): void {
-        if (connection.type === "wifi") {
-            if (connection.status !== "disabled") {
-                disableWifi();
-            } else {
-                enableWifi();
-            }
-        } else if ("wireguard" && connection.connectionId) {
-            if (connection.status === "connected") {
-                NetworkService.disconnect(connection.connectionId);
-            } else {
-                NetworkService.connect(connection.connectionId);
-            }
+        switch (connection.type) {
+        case "wifi":
+            if (connection.status === "connected")
+                Quickshell.execDetached(["nmcli", "radio", "wifi", "off"]);
+            else
+                Quickshell.execDetached(["nmcli", "radio", "wifi", "on"]);
+            break;
+        case "ethernet":
+        case "wireguard":
+            if (connection.connectionId && connection.status === "connected")
+                Quickshell.execDetached(["nmcli", "connection", "down", connection.connectionId]);
+            else if (connection.connectionId)
+                Quickshell.execDetached(["nmcli", "connection", "up", connection.connectionId]);
+            break;
         }
     }
 }
