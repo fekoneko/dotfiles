@@ -3,6 +3,7 @@ pragma Singleton
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import qs.utils
 
 Singleton {
     id: root
@@ -11,6 +12,8 @@ Singleton {
     property real memoryUsage: 0
     readonly property string formattedCpuUsage: Math.round(cpuUsage) + "%"
     readonly property string formattedMemoryUsage: Math.round(memoryUsage) + "%"
+    readonly property string cpuIcon: Icons.assetIconUrl("cpu")
+    readonly property string memoryIcon: Icons.assetIconUrl("memory")
 
     FileView {
         id: statFile

@@ -89,6 +89,7 @@ PanelWindow { // qmllint disable uncreatable-type
             FloatingNetworkWidget {}
             FloatingBluetoothWidget {}
             FloatingMicrophoneWidget {}
+            FloatingTlpWidget {}
             FloatingVolumeWidget {}
             FloatingBrightnessWidget {}
             FloatingClockWidget {}

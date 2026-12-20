@@ -56,6 +56,7 @@ PanelWindow { // qmllint disable uncreatable-type
                 alignItems: FlexboxLayout.AlignCenter
 
                 BatteryWidget {}
+                TlpWidget {}
                 CpuWidget {}
                 MemoryWidget {}
                 TaskbarWidget {}

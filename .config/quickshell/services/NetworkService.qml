@@ -11,7 +11,7 @@ Singleton {
     // {
     //     device: string,
     //     type: "wifi" | "ethernet" | "wireguard" | "happ",
-    //     connected: "connected" | "connecting" | "disconnected" | "disabled", // "disabled" is only for type === "wifi"
+    //     status: "connected" | "connecting" | "disconnected" | "disabled", // "disabled" is only for type === "wifi"
     //     connectionId: string | null,
     //     icon: string,
     // }[]
@@ -20,14 +20,14 @@ Singleton {
     readonly property var defaultWireguardConnection: ({
             device: "wg0",
             type: "wireguard",
-            connected: "disconnected",
+            status: "disconnected",
             connectionId: "2f855659-d150-4e15-9fc1-e308c23dccb9",
             icon: Icons.assetIconUrl("network-wireguard-disconnected")
         })
     readonly property var defaultHappConnection: ({
             device: "happ-xray",
             type: "happ",
-            connected: "disconnected",
+            status: "disconnected",
             connectionId: null,
             icon: Icons.assetIconUrl("network-happ-disconnected")
         })

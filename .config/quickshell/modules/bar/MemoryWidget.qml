@@ -1,10 +1,9 @@
 import Quickshell
 import QtQuick
 import qs.services
-import qs.utils
 
 BarButton {
-    icon: Icons.assetIconUrl("memory")
+    icon: ResoursesService.memoryIcon
     text: ResoursesService.formattedMemoryUsage
     onMainAction: Quickshell.execDetached("missioncenter")
     onSecondaryAction: Quickshell.execDetached("missioncenter")
