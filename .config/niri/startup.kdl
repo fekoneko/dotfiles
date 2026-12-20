@@ -2,19 +2,6 @@
 spawn-at-startup "dbus-update-activation-environment" "--all"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 
-///// Cursor theme for GTK /////
-spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "cursor-theme" "Bibata-Modern-Classic"
-spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "cursor-size" "22"
-
-///// Fonts for GTK /////
-spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "document-font-name" "sans-serif 10"
-spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "font-name" "sans-serif 10"
-spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "monospace-font-name" "monospace 10"
-
-///// Units and time format for GTK /////
-spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "clock-format" "24h"
-spawn-at-startup "gsettings" "set" "org.gnome.GWeather4" "temperature-unit" "centigrade"
-
 ///// Shell /////
 spawn-at-startup "quickshell"
 
@@ -35,3 +22,19 @@ spawn-at-startup "wl-clip-persist" "--clipboard" "regular"
 
 ///// Parla (Delta Chat client) /////
 spawn-sh-at-startup "sleep 3; exec parla --background"
+
+///// Cursor theme for GTK /////
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "cursor-theme" "Bibata-Modern-Classic"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "cursor-size" "22"
+
+///// Fonts for GTK /////
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "document-font-name" "sans-serif 10"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "font-name" "sans-serif 10"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "monospace-font-name" "monospace 10"
+
+///// Units and time format for GTK /////
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "clock-format" "24h"
+spawn-at-startup "gsettings" "set" "org.gnome.GWeather4" "temperature-unit" "centigrade"
+
+///// Nautilus "Open Terminal Here" menu action configuration /////
+spawn-at-startup "gsettings" "set" "com.github.stunkymonkey.nautilus-open-any-terminal" "terminal" "foot"
