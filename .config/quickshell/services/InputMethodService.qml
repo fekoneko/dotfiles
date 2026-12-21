@@ -5,14 +5,19 @@ import qs.services
 
 Singleton {
     readonly property string imGroup: {
-        switch (NiriService.keyboardLayout) {
-        case 0:
-            return "English";
-        case 1:
-            return "Russian";
-        case 2:
-            return "Japanese";
-        }
+        return {
+            0: "English",
+            1: "Russian",
+            2: "Japanese"
+        }[NiriService.keyboardLayout] ?? "";
+    }
+
+    readonly property string imGroupShort: {
+        return {
+            "English": "en",
+            "Russian": "ru",
+            "Japanese": "ja"
+        }[imGroup] ?? "";
     }
 
     onImGroupChanged: {

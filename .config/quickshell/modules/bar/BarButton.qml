@@ -21,6 +21,7 @@ Rectangle {
     property string icon
     property alias iconSize: iconImage.implicitSize
     property alias text: textItem.text
+    property alias fontSize: textItem.font.pixelSize
     property color fgColor: BarTheme.fgColor
     property real fgOpacity: BarTheme.fgPrimaryOpacity
     property alias maxTextWidth: textWrapper.implicitWidth

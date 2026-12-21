@@ -204,11 +204,43 @@ Singleton {
         return windowById.get(windowId) ?? null;
     }
 
-    function focusWindow(windowId: int): void {
+    function focusWindow(id: int): void {
         send(actionsSocket, {
             Action: {
                 FocusWindow: {
-                    id: windowId
+                    id
+                }
+            }
+        });
+    }
+
+    function switchKeyboardLayout(layout: int): void {
+        send(actionsSocket, {
+            Action: {
+                SwitchLayout: {
+                    layout: {
+                        Index: layout
+                    }
+                }
+            }
+        });
+    }
+
+    function nextKeyboardLayout(): void {
+        send(actionsSocket, {
+            Action: {
+                SwitchLayout: {
+                    layout: "Next"
+                }
+            }
+        });
+    }
+
+    function prevKeyboardLayout(): void {
+        send(actionsSocket, {
+            Action: {
+                SwitchLayout: {
+                    layout: "Prev"
                 }
             }
         });

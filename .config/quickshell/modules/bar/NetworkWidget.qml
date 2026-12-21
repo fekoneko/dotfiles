@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Services.SystemTray
 import QtQuick
 import qs.services
 
@@ -33,7 +34,7 @@ Repeater {
                 Quickshell.execDetached(["foot", scriptPath]);
                 break;
             case "happ":
-                Quickshell.execDetached(["gtk-launch", "Happ"]);
+                MenuService.showMenuById("Happ");
                 break;
             }
         }

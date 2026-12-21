@@ -2,6 +2,7 @@ pragma Singleton
 
 import Quickshell
 import Quickshell.Io
+import Quickshell.Services.SystemTray
 import QtQuick
 
 Singleton {
@@ -39,5 +40,10 @@ Singleton {
     function showMenu(menu: QsMenuHandle): void {
         menuOpener.menu = menu;
         dmenuProcess.running = true;
+    }
+
+    function showMenuById(id: string): void {
+        const menu = SystemTray.items.values.find(i => i.id === id).menu;
+        showMenu(menu);
     }
 }
